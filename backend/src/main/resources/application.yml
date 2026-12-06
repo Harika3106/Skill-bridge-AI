@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: skillbridge-ai
+  datasource:
+    driver-class-name: ${DB_DRIVER:org.h2.Driver}
+    url: ${DB_URL:jdbc:h2:mem:skillbridgedb;DB_CLOSE_DELAY=-1;MODE=MySQL}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+  h2:
+    console:
+      enabled: ${H2_CONSOLE_ENABLED:true}
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: ${HIBERNATE_DIALECT:org.hibernate.dialect.H2Dialect}
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+server:
+  port: 8080
+
+skillbridge:
+  jwt:
+    secret: ${JWT_SECRET:SkillBridgeAIAdvancedSecureJWTSecretKeyWithMinimum256BitsLength2026!}
+    expiration: ${JWT_EXPIRATION:86400000}
+
+twilio:
+  account-sid: ${TWILIO_ACCOUNT_SID:}
+  auth-token: ${TWILIO_AUTH_TOKEN:}
+  api-key-sid: ${TWILIO_API_KEY_SID:}
+  api-key-secret: ${TWILIO_API_KEY_SECRET:}
+  verify-service-sid: ${TWILIO_VERIFY_SERVICE_SID:}
+
+twofactor:
+  api-key: ${TWOFACTOR_API_KEY:${TWO_FACTOR_API_KEY:}}
+
+fast2sms:
+  api-key: ${FAST2SMS_API_KEY:}
+
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  model: ${GEMINI_MODEL:gemini-2.5-flash}
+
+openai:
+  api-key: ${OPENAI_API_KEY:}
+  base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
+  model: ${OPENAI_MODEL:gpt-4o-mini}

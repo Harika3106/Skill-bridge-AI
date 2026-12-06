@@ -1,0 +1,48 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: skillbridge-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: skillbridge
+      MYSQL_ROOT_PASSWORD: skillbridge
+      MYSQL_USER: skillbridge
+      MYSQL_PASSWORD: skillbridge
+    ports:
+      - "3307:3306"
+    volumes:
+      - skillbridge_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "skillbridge", "--password=skillbridge"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  backend:
+    build: ./backend
+    container_name: skillbridge-backend
+    restart: on-failure
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/skillbridge?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USER: skillbridge
+      DB_PASSWORD: skillbridge
+      DB_DRIVER: com.mysql.cj.jdbc.Driver
+      JWT_SECRET: change-this-to-a-minimum-64-character-random-secret-key-in-production!
+      JWT_EXPIRATION: 86400000
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    container_name: skillbridge-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  skillbridge_mysql:
